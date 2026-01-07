@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # Meta Ads Service - načítání kampaní z Meta API
+  meta-ads-service:
+    build: ./services/meta-ads-service
+    container_name: rejpai-meta-ads
+    ports:
+      - "5001:5001"
+    environment:
+      - SERVICE_PORT=5001
+      - META_APP_ID=${META_APP_ID}
+      - META_APP_SECRET=${META_APP_SECRET}
+      - META_ACCESS_TOKEN=${META_ACCESS_TOKEN}
+    volumes:
+      - ./services/meta-ads-service:/app
+      - meta-ads-logs:/app/logs
+    networks:
+      - rejpai-network
+    restart: unless-stopped
+
+  # AI Service - analýza a optimalizace pomocí AI
+  ai-service:
+    build: ./services/ai-service
+    container_name: rejpai-ai
+    ports:
+      - "5002:5002"
+    environment:
+      - SERVICE_PORT=5002
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      - ./services/ai-service:/app
+      - ai-service-logs:/app/logs
+      - ./shared:/app/shared
+    networks:
+      - rejpai-network
+    restart: unless-stopped
+
+  # API Gateway - Flask backend koordinující všechny služby
+  api-gateway:
+    build: ./services/api-gateway
+    container_name: rejpai-gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - SERVICE_PORT=5000
+      - META_ADS_SERVICE_URL=http://meta-ads-service:5001
+      - AI_SERVICE_URL=http://ai-service:5002
+      - FLASK_ENV=development
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-change-in-production}
+    volumes:
+      - ./services/api-gateway:/app
+      - gateway-logs:/app/logs
+      - ./shared:/app/shared
+    networks:
+      - rejpai-network
+    depends_on:
+      - meta-ads-service
+      - ai-service
+    restart: unless-stopped
+
+  # Frontend - React UI
+  frontend:
+    build: ./services/frontend
+    container_name: rejpai-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000
+      - NODE_ENV=development
+    volumes:
+      - ./services/frontend:/app
+      - /app/node_modules
+    networks:
+      - rejpai-network
+    depends_on:
+      - api-gateway
+    restart: unless-stopped
+
+volumes:
+  meta-ads-logs:
+  ai-service-logs:
+  gateway-logs:
+
+networks:
+  rejpai-network:
+    driver: bridge

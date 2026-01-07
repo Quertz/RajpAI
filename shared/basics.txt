@@ -1,0 +1,144 @@
+# RejpAI - Základní optimalizační pravidla
+# Offline soubor pro případ ztráty připojení na AI
+
+## Ideální metriky pro e-commerce kampaně v roce 2026
+
+### ROAS (Return on Ad Spend)
+- Meta Ads: 2.5 - 4.0 (optimálně 4.0+)
+- Minimální přijatelná hodnota: 2.5
+- Kritická hodnota: < 2.0
+
+### Conversion Rate
+- Cílová hodnota: 2.0%+
+- Minimální: 1.0%
+- Kritická hodnota: < 0.5%
+
+### CPC (Cost Per Click)
+- Maximální: 50 Kč
+- Optimální: 20-30 Kč
+- Kritická hodnota: > 100 Kč
+
+### CPM (Cost Per Mille)
+- Maximální: 100 Kč
+- Optimální: 50-70 Kč
+- Kritická hodnota: > 200 Kč
+
+### CTR (Click Through Rate)
+- Minimální: 1.5%
+- Optimální: 2.5%+
+- Kritická hodnota: < 0.8%
+
+### Frequency (Frekvence zobrazení)
+- Maximální: 3.0
+- Optimální: 1.5-2.5
+- Kritická hodnota: > 5.0 (ad fatigue)
+
+## Automatická pravidla
+
+### PRAVIDLO 1: Vysoký CPC
+IF CPC > 50 Kč:
+  - AKCE: Snížit bid nebo optimalizovat targeting
+  - PRIORITA: Vysoká
+  - OČEKÁVANÝ DOPAD: Snížení nákladů o 20-30%
+
+### PRAVIDLO 2: Nízký CTR
+IF CTR < 1.5%:
+  - AKCE: Otestovat nové kreativy, vylepšit copy
+  - PRIORITA: Vysoká
+  - OČEKÁVANÝ DOPAD: Zvýšení CTR o 50-100%
+
+### PRAVIDLO 3: Vysoká frekvence
+IF Frequency > 3.0:
+  - AKCE: Rozšířit publikum nebo rotovat kreativy
+  - PRIORITA: Střední
+  - OČEKÁVANÝ DOPAD: Snížení ad fatigue, zvýšení CTR
+
+### PRAVIDLO 4: Nízký ROAS
+IF ROAS < 2.5:
+  - AKCE: Zastavit kampaň, přehodnotit strategii
+  - PRIORITA: Kritická
+  - OČEKÁVANÝ DOPAD: Zastavení ztrát
+
+### PRAVIDLO 5: Nízký denní budget
+IF daily_budget < 100 Kč:
+  - AKCE: Zvýšit budget na minimálně 100 Kč
+  - PRIORITA: Střední
+  - OČEKÁVANÝ DOPAD: Stabilnější delivery
+
+### PRAVIDLO 6: Špatný optimization goal
+IF optimization_goal != "OFFSITE_CONVERSIONS" OR "VALUE":
+  - AKCE: Změnit na OFFSITE_CONVERSIONS nebo VALUE
+  - PRIORITA: Vysoká
+  - OČEKÁVANÝ DOPAD: Lepší zaměření na konverze
+
+## Doporučení podle objective
+
+### OUTCOME_SALES (Prodeje)
+- Optimization Goal: OFFSITE_CONVERSIONS nebo VALUE
+- Bidding: Lowest cost nebo Cost cap
+- Budget: Minimálně 100 Kč denně
+- Learning Phase: Minimálně 50 konverzí týdně
+
+### OUTCOME_TRAFFIC (Návštěvnost)
+- Optimization Goal: LINK_CLICKS
+- Bidding: Lowest cost
+- Budget: Flexibilní podle cílů
+- CTR minimálně: 1.5%
+
+### OUTCOME_AWARENESS (Povědomí)
+- Optimization Goal: REACH nebo IMPRESSIONS
+- Bidding: Lowest cost
+- CPM cíl: Pod 70 Kč
+- Frequency max: 2.0
+
+## Časování a scheduling
+
+### Nejlepší časy pro e-commerce
+- Pondělí-Čtvrtek: 10:00-14:00, 19:00-22:00
+- Pátek: 14:00-23:00
+- Víkend: 11:00-22:00
+
+### Vyhnout se
+- Pondělí časně ráno (7:00-9:00)
+- Noc (2:00-6:00)
+
+## Budget allocation
+
+### Pravidla pro rozpočet
+1. 80/20 rule: 80% budgetu na proven winners, 20% na testování
+2. Nové kampaně: Minimálně 7 dní pro learning phase
+3. Změny v budgetu: Max 20% změna najednou
+4. Scale up: Postupně, 20% zvýšení každé 3 dny
+
+## Creative best practices
+
+### Testování
+- Minimálně 3-4 varianty kreativ
+- Rotace každé 2-3 týdny
+- A/B testování copy a vizuálů
+
+### Elementy úspěšné kreativy
+- Jasný value proposition
+- Silný call-to-action
+- Relevance k audience
+- Mobile-first design
+
+## Targeting best practices
+
+### Audience size
+- Minimální: 50,000 lidí
+- Optimální: 200,000 - 2,000,000
+- Příliš úzký < 50k = vysoké CPC
+- Příliš široký > 5M = nízká relevance
+
+### Lookalike audiences
+- 1% lookalike = nejvyšší kvalita
+- 1-3% = good balance
+- 5-10% = scale, nižší kvalita
+
+## Poznámky
+
+- Tato pravidla jsou baseline pro automatickou optimalizaci
+- V produkci doporučujeme použít AI analýzu pro pokročilejší insights
+- Pravidla jsou založena na 2026 benchmarcích pro Meta Ads
+- Pravidelně aktualizujte podle výsledků vašeho účtu
