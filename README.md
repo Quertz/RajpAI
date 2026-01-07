@@ -58,18 +58,51 @@ RejpAI/
 
 ## 🚀 Rychlá instalace (macOS)
 
-### 1. Klonování repozitáře
+### Metoda 1: Native Installation (Bez Dockeru) - DOPORUČENO
+
+**One-liner instalace přes curl:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Quertz/RejpAI/main/install-native.sh | bash
+```
+
+Nebo manuálně:
 
 ```bash
 git clone <repository-url>
 cd RejpAI
+chmod +x install-native.sh
+./install-native.sh
 ```
 
-### 2. Automatická instalace
+Skript automaticky:
+- ✅ Zkontroluje a nainstaluje Homebrew
+- ✅ Nainstaluje Python 3.11 a Node.js 18
+- ✅ Vytvoří virtual environments pro každou službu
+- ✅ Nainstaluje všechny závislosti
+- ✅ Vytvoří .env soubor z .env.example
+- ✅ Vytvoří launch scripty
 
-Spusťte instalační skript:
+**Spuštění služeb:**
 
 ```bash
+./start.sh    # Spustí všechny služby
+./stop.sh     # Zastaví všechny služby
+```
+
+**Výhody nativní instalace:**
+- 🚀 Rychlejší start aplikace
+- 💾 Menší spotřeba RAM
+- 🔧 Snazší debugging
+- ❌ Žádný Docker není potřeba
+
+---
+
+### Metoda 2: Docker Installation (Pro pokročilé)
+
+```bash
+git clone <repository-url>
+cd RejpAI
 chmod +x install.sh
 ./install.sh
 ```
@@ -217,13 +250,63 @@ RejpAI používá následující benchmarky pro e-commerce kampaně:
 
 ## 🛠️ Správa služeb
 
-### Zobrazení běžících služeb
+### Native Mode (Bez Dockeru)
+
+#### Spuštění služeb
+
+```bash
+./start.sh
+```
+
+#### Zastavení služeb
+
+```bash
+./stop.sh
+```
+
+#### Sledování logů
+
+```bash
+# Všechny logy najednou
+tail -f logs/*.log
+
+# Konkrétní služba
+tail -f logs/meta-ads-service.log
+tail -f logs/ai-service.log
+tail -f logs/api-gateway.log
+tail -f logs/frontend.log
+```
+
+#### Restart služby
+
+```bash
+./stop.sh && ./start.sh
+```
+
+#### Kontrola běžících procesů
+
+```bash
+# Zobrazit PID soubory
+cat .pids/*.pid
+
+# Kontrola portů
+lsof -i :3000  # Frontend
+lsof -i :5000  # API Gateway
+lsof -i :5001  # Meta Ads Service
+lsof -i :5002  # AI Service
+```
+
+---
+
+### Docker Mode (Pro pokročilé)
+
+#### Zobrazení běžících služeb
 
 ```bash
 docker-compose ps
 ```
 
-### Sledování logů
+#### Sledování logů
 
 ```bash
 # Všechny služby
@@ -236,7 +319,7 @@ docker-compose logs -f meta-ads-service
 docker-compose logs -f ai-service
 ```
 
-### Restart služeb
+#### Restart služeb
 
 ```bash
 # Všechny služby
@@ -246,7 +329,7 @@ docker-compose restart
 docker-compose restart api-gateway
 ```
 
-### Zastavení
+#### Zastavení
 
 ```bash
 # Zastavit služby (data zůstanou)
@@ -259,7 +342,7 @@ docker-compose down
 docker-compose down -v
 ```
 
-### Rebuild po změnách
+#### Rebuild po změnách
 
 ```bash
 # Rebuild všech služeb

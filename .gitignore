@@ -39,6 +39,10 @@ wheels/
 *.log
 logs/
 
+# PID files (native mode)
+.pids/
+*.pid
+
 # Database
 *.db
 *.sqlite
